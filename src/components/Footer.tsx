@@ -1,9 +1,9 @@
 "use client";
-import { footerLine, greetings, nav, profile } from "@/lib/data";
+import { footerLine, nav, profile } from "@/lib/data";
+import DottedName from "./DottedName";
 import { ArrowUp } from "./Icons";
 
 export default function Footer() {
-  const loop = [...greetings, ...greetings, ...greetings, ...greetings];
   return (
     <footer className="relative mt-10 overflow-hidden border-t border-line/10">
       <div className="pointer-events-none absolute inset-x-0 -top-40 h-80 bg-[radial-gradient(ellipse_at_center,rgb(var(--accent)/0.18),transparent_65%)]" />
@@ -35,17 +35,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="marquee mt-12 overflow-hidden border-y border-line/10 py-3" aria-hidden="true">
-          <div className="marquee-track slow">
-            {loop.map((g, i) => (
-              <span key={i} className="mx-5 inline-flex items-center gap-3 whitespace-nowrap font-display text-lg text-muted/70">
-                {g.text} <span className="text-accent2">✦</span>
-              </span>
-            ))}
-          </div>
+        <div className="mt-14">
+          <DottedName text={(profile.fullName.split(" ")[0] + " " + profile.fullName.split(" ").slice(-1)[0]).toUpperCase()} />
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
           <span>© {new Date().getFullYear()} {profile.fullName}. Designed &amp; coded with curiosity.</span>
           <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="chip hover:border-accent hover:text-accent">
             Back to top <ArrowUp width={14} height={14} />
