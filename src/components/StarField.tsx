@@ -21,7 +21,7 @@ export default function StarField() {
       canvas.width = w * dpr; canvas.height = h * dpr;
       canvas.style.width = w + "px"; canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(110, Math.floor((w * h) / 17000));
+      const count = Math.min(70, Math.floor((w * h) / 26000));
       dots = Array.from({ length: count }, () => ({
         x: Math.random() * w, y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
@@ -31,6 +31,7 @@ export default function StarField() {
     const onMove = (e: PointerEvent) => { mouse.x = e.clientX; mouse.y = e.clientY; };
 
     const draw = () => {
+      if (document.hidden) { raf = requestAnimationFrame(draw); return; }
       const cs = getComputedStyle(document.documentElement);
       const [r1, g1, b1] = cs.getPropertyValue("--accent").trim().split(/\s+/).map(Number);
       const [r2, g2, b2] = cs.getPropertyValue("--accent2").trim().split(/\s+/).map(Number);

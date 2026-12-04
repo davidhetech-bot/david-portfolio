@@ -1,6 +1,7 @@
 import { profile, tickerWords } from "@/lib/data";
 import Greeting from "./Greeting";
 import IdBadge from "./IdBadge";
+import SkillIcon from "./SkillIcon";
 import { Arrow, ArrowUpRight } from "./Icons";
 
 export default function Hero() {
@@ -35,8 +36,8 @@ export default function Hero() {
       <div className="marquee relative overflow-hidden border-y border-line/10 bg-surface/40 py-4 backdrop-blur-sm" aria-hidden="true">
         <div className="marquee-track">
           {loop.map((w, i) => (
-            <span key={i} className="mx-3 inline-flex items-center gap-2 whitespace-nowrap font-mono text-xs uppercase tracking-[0.18em] text-muted">
-              <span className={`h-1.5 w-1.5 rounded-full ${i % 3 === 0 ? "bg-accent2" : "bg-accent"}`} /> {w}
+            <span key={i} className="mx-4 inline-flex items-center gap-2.5 whitespace-nowrap font-mono text-xs uppercase tracking-[0.18em] text-muted">
+              <SkillIcon name={w} size={20} /> {w}
             </span>
           ))}
         </div>

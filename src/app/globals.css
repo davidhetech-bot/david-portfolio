@@ -50,11 +50,9 @@ body::before {
   .card {
     position: relative;
     overflow: hidden;
-    background: rgb(var(--surface) / 0.62);
+    background: rgb(var(--surface) / 0.78);
     border: 1px solid rgb(var(--line) / var(--line-a));
     border-radius: 1.25rem;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
   }
   .spot::before {
     content: "";
@@ -111,14 +109,14 @@ body::before {
   }
 }
 
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(.2,.7,.2,1), transform 0.8s cubic-bezier(.2,.7,.2,1); }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease-out, transform 0.45s ease-out; }
 .reveal.in { opacity: 1; transform: none; }
 
 @keyframes swapIn {
-  from { opacity: 0; transform: translateY(0.5em) rotateX(-60deg); filter: blur(6px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  from { opacity: 0; transform: translateY(0.3em); }
+  to { opacity: 1; transform: none; }
 }
-.swap-in { animation: swapIn 0.6s cubic-bezier(.2,.7,.2,1) both; }
+.swap-in { animation: swapIn 0.35s ease-out both; }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }

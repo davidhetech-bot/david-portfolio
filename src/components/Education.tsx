@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { education as e } from "@/lib/data";
 import SectionHead from "./SectionHead";
 import { Award, Close, Expand } from "./Icons";
@@ -47,8 +48,7 @@ export default function Education() {
         </div>
 
         <button onClick={() => setOpen(true)} className="card spot reveal group p-3 text-left" aria-label="View certificate full size" style={{ transitionDelay: "100ms" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={e.image} alt={`${e.programme} certificate from ${e.school}`} className="w-full rounded-xl" />
+          <Image src={e.image} alt={`${e.programme} certificate from ${e.school}`} width={1833} height={1055} sizes="(min-width: 1024px) 600px, 92vw" quality={75} className="h-auto w-full rounded-xl" />
           <span className="chip absolute bottom-6 right-6 bg-bg/85 font-mono text-[11px] backdrop-blur transition group-hover:border-accent"><Expand width={13} height={13} /> View certificate</span>
         </button>
       </div>
