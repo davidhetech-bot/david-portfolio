@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 /** Square photo area for the badge. Slides between photos when there is more than one. */
@@ -19,13 +20,16 @@ export default function BadgeSlides({ photos, alt }: { photos: string[]; alt: st
         const x = pos === 0 ? 0 : pos === n - 1 ? -100 : 100;
         const jump = n > 2 && pos === n - 2; // off-screen hop from left to right: no animation
         return (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             key={src}
             src={src}
             alt={k === i ? alt : ""}
+            fill
+            sizes="170px"
+            quality={70}
+            priority={k === 0}
             draggable={false}
-            className="absolute inset-0 h-full w-full object-cover object-[50%_22%]"
+            className="object-cover object-[50%_22%]"
             style={{ transform: `translateX(${x}%)`, transition: jump ? "none" : "transform 0.7s cubic-bezier(.2,.7,.2,1)" }}
           />
         );
