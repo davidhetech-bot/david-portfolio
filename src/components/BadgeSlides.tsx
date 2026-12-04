@@ -25,7 +25,7 @@ export default function BadgeSlides({ photos, alt }: { photos: string[]; alt: st
             src={src}
             alt={k === i ? alt : ""}
             draggable={false}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_22%]"
             style={{ transform: `translateX(${x}%)`, transition: jump ? "none" : "transform 0.7s cubic-bezier(.2,.7,.2,1)" }}
           />
         );
