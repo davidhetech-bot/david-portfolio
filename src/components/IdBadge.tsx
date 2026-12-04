@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { profile } from "@/lib/data";
+import { badgePhotos } from "@/lib/photos";
+import BadgeSlides from "./BadgeSlides";
 
 /**
  * A hanging ID badge driven by a tiny verlet pendulum.
@@ -136,8 +138,7 @@ export default function IdBadge() {
           <div className="px-5 pb-5 pt-7">
             <div className="mx-auto mb-1 h-1.5 w-14 rounded-full bg-line/25" />
             <div className="relative mx-auto mt-4 aspect-square w-[170px] overflow-hidden rounded-2xl ring-2 ring-accent/50">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/david-badge.jpg" alt={`${profile.fullName}`} draggable={false} className="h-full w-full object-cover" />
+              <BadgeSlides photos={badgePhotos} alt={profile.fullName} />
             </div>
             <div className="mt-4 text-center">
               <div className="font-display text-[17px] font-bold leading-tight tracking-wide">DAVID OSADOLOR</div>

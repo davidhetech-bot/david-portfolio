@@ -1,12 +1,17 @@
 import { skillGroups, tickerWords } from "@/lib/data";
 import SectionHead from "./SectionHead";
+import SkillIcon from "./SkillIcon";
 
 function Row({ words, rev, slow }: { words: string[]; rev?: boolean; slow?: boolean }) {
   const loop = [...words, ...words, ...words, ...words];
   return (
     <div className="marquee overflow-hidden py-1.5" aria-hidden="true">
       <div className={`marquee-track ${rev ? "rev" : ""} ${slow ? "slow" : ""}`}>
-        {loop.map((w, i) => (<span key={i} className="chip mx-1.5 whitespace-nowrap">{w}</span>))}
+        {loop.map((w, i) => (
+          <span key={i} className="chip mx-1.5 whitespace-nowrap !py-2 !pl-2.5">
+            <SkillIcon name={w} size={20} /> {w}
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -29,10 +34,13 @@ export default function Skills() {
         {skillGroups.map((g, i) => (
           <div key={g.title} className="card spot reveal p-6" style={{ transitionDelay: `${i * 80}ms` }}>
             <div className="label">{g.title}</div>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 space-y-3">
               {g.items.map((it) => (
-                <li key={it} className="flex items-center gap-2.5 text-[15px]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-accent to-accent2" /> {it}
+                <li key={it} className="flex items-center gap-3 text-[15px]">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-bg/60 ring-1 ring-line/15">
+                    <SkillIcon name={it} size={22} />
+                  </span>
+                  {it}
                 </li>
               ))}
             </ul>
