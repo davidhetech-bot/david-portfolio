@@ -1,6 +1,5 @@
 // ─────────────────────────────────────────────────────────────
 //  EDIT THIS FILE to change the text, links and projects on the site.
-//  Anything marked  TODO  is a placeholder you should replace.
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
@@ -11,10 +10,9 @@ export const profile = {
   intro:
     "I turn ideas into clean, responsive interfaces. I build for the web with modern front-end tools, and I use AI-assisted “vibe coding” to move fast while I learn how every piece works. I just completed a 3-month Frontend Development programme at TS Academy and I'm shipping real projects.",
   status: "Open to opportunities",
-  // TODO: replace these with your real details
-  email: "your.email@example.com",
-  github: "https://github.com/your-username",
-  linkedin: "https://www.linkedin.com/in/your-profile",
+  email: "davidhetech@gmail.com",
+  github: "https://github.com/davidhetech-bot",
+  linkedin: "https://www.linkedin.com/in/david-osadolor-a1b695413",
   whatsapp: "", // e.g. "https://wa.me/234XXXXXXXXXX"  (leave empty to hide)
 };
 
