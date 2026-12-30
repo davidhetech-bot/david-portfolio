@@ -22,9 +22,9 @@ export default function Contact() {
 
       <div className="grid gap-5 md:grid-cols-2">
         <div className="card spot reveal p-7 md:row-span-2 md:p-9">
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-accent to-accent2 text-white"><Mail width={22} height={22} /></span>
+          <span className="depth-3 grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-accent to-accent2 text-white"><Mail width={22} height={22} /></span>
           <div className="label mt-6">Fastest way to reach me</div>
-          <a href={`mailto:${profile.email}`} className="mt-2 block break-all font-display text-2xl font-bold hover:text-accent sm:text-3xl">{profile.email}</a>
+          <a href={`mailto:${profile.email}`} className="depth-2 mt-2 block break-all font-display text-2xl font-bold hover:text-accent sm:text-3xl">{profile.email}</a>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">Tell me a little about what you have in mind and I&apos;ll get back to you.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href={`mailto:${profile.email}`} className="btn btn-primary">Send an email <ArrowUpRight width={16} height={16} /></a>
@@ -34,7 +34,7 @@ export default function Contact() {
 
         {links.map(({ label, value, href, Icon, note }, i) => (
           <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="card spot reveal group flex items-start gap-4 p-6" style={{ transitionDelay: `${(i + 1) * 90}ms` }}>
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line/20 bg-bg/60 text-accent"><Icon width={20} height={20} /></span>
+            <span className="depth-3 grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line/20 bg-bg/60 text-accent"><Icon width={20} height={20} /></span>
             <span className="min-w-0 flex-1">
               <span className="block font-display text-lg font-semibold">{label}</span>
               <span className="block truncate font-mono text-xs text-accent">{value}</span>

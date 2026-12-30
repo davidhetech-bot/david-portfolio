@@ -109,14 +109,14 @@ body::before {
   }
 }
 
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease-out, transform 0.45s ease-out; }
+.reveal { opacity: 0; transform: perspective(900px) translateY(28px) rotateX(14deg); transform-origin: 50% 100%; transition: opacity 0.6s ease-out, transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .reveal.in { opacity: 1; transform: none; }
 
 @keyframes swapIn {
-  from { opacity: 0; transform: translateY(0.3em); }
+  from { opacity: 0; transform: perspective(700px) rotateX(-80deg) translateY(0.25em); }
   to { opacity: 1; transform: none; }
 }
-.swap-in { animation: swapIn 0.35s ease-out both; }
+.swap-in { animation: swapIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: 50% 100%; }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
@@ -134,17 +134,98 @@ body::before {
   animation: shimmer 2.2s linear infinite;
 }
 
-/* ---------- 3D: card tilt ---------- */
-.card.spot.tilt3d {
-  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
+/* ---------- 3D: card tilt + depth ---------- */
+.spot::before { border-radius: inherit; }
+.tilt3d {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1)) !important;
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.45s ease-out, box-shadow 0.3s !important;
   transition-delay: 0s !important;
   will-change: transform;
 }
-.card.spot.tilt3d:hover {
+.tilt3d:hover {
   transition: transform 0.12s ease-out, opacity 0.45s ease-out, box-shadow 0.3s !important;
   box-shadow: 0 28px 60px -28px rgb(var(--accent) / 0.55);
 }
+.card.tilt3d:hover { transform-style: preserve-3d; overflow: visible; }
+.depth-1, .depth-2, .depth-3 { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tilt3d:hover .depth-1 { transform: translateZ(14px); }
+.tilt3d:hover .depth-2 { transform: translateZ(28px); }
+.tilt3d:hover .depth-3 { transform: translateZ(46px); }
+
+/* ---------- 3D: pointer depth block (hero text, footer name) ---------- */
+.d3 {
+  transform-style: preserve-3d;
+  transform: perspective(2000px) rotateX(var(--drx, 0deg)) rotateY(var(--dry, 0deg));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.d3.d3-on { transition: transform 0.15s ease-out; }
+.z1, .z2, .z3 { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.d3-on .z1 { transform: translateZ(16px); }
+.d3-on .z2 { transform: translateZ(30px); }
+.d3-on .z3 { transform: translateZ(46px); }
+
+/* ---------- 3D: buttons (thick edge, press down, lean toward the cursor) ---------- */
+.btn { position: relative; box-shadow: 0 4px 0 0 rgb(0 0 0 / 0.28); }
+.btn-primary { box-shadow: 0 4px 0 0 rgb(0 0 0 / 0.32), 0 14px 30px -10px rgb(var(--accent) / 0.65); }
+.btn-ghost { box-shadow: 0 4px 0 0 rgb(var(--line) / 0.28); }
+.btn.btn-3d:hover { transform: perspective(520px) rotateX(var(--brx, 0deg)) rotateY(var(--bry, 0deg)) translateY(-3px) scale(1.03); }
+.btn:active, .btn.btn-3d:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 0 rgb(0 0 0 / 0.3) !important; transition-duration: 0.06s; }
+.flip-in { animation: flipIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes flipIn { from { opacity: 0; transform: perspective(300px) rotateY(-180deg) scale(0.5); } to { opacity: 1; transform: none; } }
+
+/* ---------- 3D: certificate stack ---------- */
+.cert3d { perspective: 1200px; }
+.cert-layer {
+  position: absolute; inset: 0; border-radius: 1.25rem; pointer-events: none;
+  border: 1px solid rgb(var(--line) / var(--line-a)); background: rgb(var(--surface) / 0.7);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cert-l1 { transform: translate3d(12px, 14px, -40px) rotate(1.8deg); }
+.cert-l2 { transform: translate3d(-10px, 24px, -80px) rotate(-2.6deg); background: rgb(var(--accent) / 0.12); }
+.cert3d:hover .cert-l1 { transform: translate3d(30px, 22px, -40px) rotate(6deg); }
+.cert3d:hover .cert-l2 { transform: translate3d(-30px, 36px, -80px) rotate(-8deg); }
+.shine::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.16) 50%, transparent 62%);
+  background-size: 260% 100%; background-position: 160% 0; animation: shineSweep 6s ease-in-out infinite;
+}
+@keyframes shineSweep { 0%, 55% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+
+/* ---------- 3D: floating shapes + gyroscope rings ---------- */
+.sh {
+  position: absolute; perspective: 700px;
+  transform: translate3d(calc(var(--pmx, 0) * var(--dx)), calc(var(--pmy, 0) * var(--dx) + var(--psy, 0) * var(--dy)), 0);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); opacity: 0.7;
+}
+.bob { animation: bobY 8s ease-in-out infinite; }
+@keyframes bobY { 50% { transform: translateY(-22px); } }
+.cube { --h: calc(var(--s) / 2); position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; animation: cubeSpin 22s linear infinite; }
+.cube i {
+  position: absolute; inset: 0; border: 1.5px solid rgb(var(--accent) / 0.6);
+  background: linear-gradient(135deg, rgb(var(--accent) / 0.16), rgb(var(--accent2) / 0.1)); box-shadow: inset 0 0 18px rgb(var(--accent) / 0.28);
+}
+.cube .f1 { transform: translateZ(var(--h)); }
+.cube .f2 { transform: rotateY(180deg) translateZ(var(--h)); }
+.cube .f3 { transform: rotateY(90deg) translateZ(var(--h)); }
+.cube .f4 { transform: rotateY(-90deg) translateZ(var(--h)); }
+.cube .f5 { transform: rotateX(90deg) translateZ(var(--h)); }
+.cube .f6 { transform: rotateX(-90deg) translateZ(var(--h)); }
+@keyframes cubeSpin { from { transform: rotateX(-25deg) rotateY(0deg); } to { transform: rotateX(335deg) rotateY(360deg); } }
+.orb {
+  width: var(--s); height: var(--s); border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, rgb(var(--accent2) / 0.95), rgb(var(--accent) / 0.55) 55%, rgb(var(--accent) / 0.08) 75%);
+  box-shadow: 0 0 44px rgb(var(--accent) / 0.4); animation: orbPulse 6s ease-in-out infinite;
+}
+@keyframes orbPulse { 50% { transform: scale(1.18); } }
+.gy-scene { perspective: 900px; pointer-events: none; }
+.gy { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; }
+.gy i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgb(var(--accent) / 0.5); box-shadow: 0 0 18px rgb(var(--accent) / 0.25), inset 0 0 18px rgb(var(--accent) / 0.15); }
+.gy i:nth-child(1) { animation: gyA 14s linear infinite; }
+.gy i:nth-child(2) { inset: 9%; border-color: rgb(var(--accent2) / 0.55); animation: gyB 18s linear infinite; }
+.gy i:nth-child(3) { inset: 18%; border-style: dashed; animation: gyC 22s linear infinite; }
+@keyframes gyA { to { transform: rotateX(360deg) rotateZ(40deg); } }
+@keyframes gyB { to { transform: rotateY(360deg) rotateZ(-30deg); } }
+@keyframes gyC { to { transform: rotate3d(1, 1, 1, 360deg); } }
 
 /* ---------- 3D: tech orbit ---------- */
 .orbit-scene { position: relative; display: grid; place-items: center; height: 280px; perspective: 1100px; }
@@ -179,7 +260,8 @@ body::before {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .orbit-ring, .orbit-tile { animation: none; }
+  .orbit-ring, .orbit-tile, .bob, .cube, .orb, .gy i, .shine::after, .flip-in { animation: none; }
+  .sh, .d3, .tilt3d { transition: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee-track, .pulse-dot, .shimmer, .swap-in { animation: none; }
 }

@@ -39,11 +39,11 @@ export default function Skills() {
       <div className="mx-auto grid max-w-6xl gap-5 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
         {skillGroups.map((g, i) => (
           <div key={g.title} className="card spot reveal p-6" style={{ transitionDelay: `${i * 80}ms` }}>
-            <div className="label">{g.title}</div>
+            <div className="label depth-1">{g.title}</div>
             <ul className="mt-4 space-y-3">
               {g.items.map((it) => (
                 <li key={it} className="flex items-center gap-3 text-[15px]">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-bg/60 ring-1 ring-line/15">
+                  <span className="depth-2 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-bg/60 ring-1 ring-line/15">
                     <SkillIcon name={it} size={22} />
                   </span>
                   {it}

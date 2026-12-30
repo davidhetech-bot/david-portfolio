@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/lib/data";
+import SkillIcon from "./SkillIcon";
 
 const W = 520;   // laptop width
 const D = 310;   // base depth / lid height
@@ -98,6 +99,9 @@ export default function Laptop() {
         .lp-cur{display:inline-block;width:6px;height:11px;margin-left:1px;vertical-align:-2px;background:#7aa2ff;animation:lpBlink 1s steps(1) infinite}
         @keyframes lpBlink{50%{opacity:0}}
         .lp-bar{transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+        .lp-holo{position:absolute;transform-style:preserve-3d;pointer-events:none}
+        .lp-holo-in{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:14px;white-space:nowrap;font:600 15px ui-monospace,SFMono-Regular,monospace;color:#e8edff;background:rgba(20,28,70,.6);border:1px solid rgb(var(--accent)/.7);box-shadow:0 0 26px rgb(var(--accent)/.5),inset 0 0 14px rgb(var(--accent)/.25);backdrop-filter:blur(4px);animation:lpHolo 4.5s ease-in-out infinite}
+        @keyframes lpHolo{0%,100%{transform:translateY(0) rotateY(-16deg)}50%{transform:translateY(-14px) rotateY(16deg)}}
       `}</style>
 
       <div className="absolute inset-0 origin-center scale-[0.6] sm:scale-100">
@@ -141,6 +145,13 @@ export default function Laptop() {
           </div>
           <div style={{ position: "absolute", left: -D / 2, top: 0, width: D, height: 12, transform: "rotateY(-90deg)", background: "#8a92a8" }} />
           <div style={{ position: "absolute", left: W - D / 2, top: 0, width: D, height: 12, transform: "rotateY(90deg)", background: "#8a92a8" }} />
+
+          {/* floating holograms: they appear above the deck when the lid is open */}
+          {[{ t: "React", x: -40, y: -70, z: 90, d: 0 }, { t: "Next.js", x: 450, y: -175, z: 70, d: 0.7 }, { t: "Tailwind CSS", x: 190, y: -345, z: -10, d: 1.3 }].map((h) => (
+            <div key={h.t} className="lp-holo" style={{ left: h.x, top: h.y, transform: `translateZ(${h.z}px)`, opacity: open ? 1 : 0, transition: `opacity .6s ease ${open ? 1.2 : 0}s` }}>
+              <div className="lp-holo-in" style={{ animationDelay: `${h.d}s` }}><SkillIcon name={h.t} size={18} /> {h.t}</div>
+            </div>
+          ))}
 
           {/* lid */}
           <div style={{

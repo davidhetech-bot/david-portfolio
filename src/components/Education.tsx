@@ -30,14 +30,14 @@ export default function Education() {
       <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
         <div className="card spot reveal p-7 sm:p-9">
           <div className="flex items-center gap-4">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-accent to-accent2 text-white"><Award width={22} height={22} /></span>
+            <span className="depth-3 grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-accent to-accent2 text-white"><Award width={22} height={22} /></span>
             <div>
-              <h3 className="font-display text-2xl font-bold">{e.programme}</h3>
+              <h3 className="depth-2 font-display text-2xl font-bold">{e.programme}</h3>
               <div className="text-sm text-muted">{e.school}</div>
             </div>
           </div>
           <p className="mt-5 text-[15px] leading-relaxed text-muted">{e.summary}</p>
-          <dl className="mt-6 divide-y divide-line/10 border-t border-line/10">
+          <dl className="depth-1 mt-6 divide-y divide-line/10 border-t border-line/10">
             {facts.map(([k, v]) => (
               <div key={k} className="flex items-baseline justify-between gap-4 py-3 text-sm">
                 <dt className="text-muted">{k}</dt>
@@ -47,10 +47,14 @@ export default function Education() {
           </dl>
         </div>
 
-        <button onClick={() => setOpen(true)} className="card spot reveal group p-3 text-left" aria-label="View certificate full size" style={{ transitionDelay: "100ms" }}>
-          <Image src={e.image} alt={`${e.programme} certificate from ${e.school}`} width={1833} height={1055} sizes="(min-width: 1024px) 600px, 92vw" quality={75} className="h-auto w-full rounded-xl" />
-          <span className="chip absolute bottom-6 right-6 bg-bg/85 font-mono text-[11px] backdrop-blur transition group-hover:border-accent"><Expand width={13} height={13} /> View certificate</span>
-        </button>
+        <div className="cert3d reveal relative" style={{ transitionDelay: "100ms" }}>
+          <span className="cert-layer cert-l1" aria-hidden="true" />
+          <span className="cert-layer cert-l2" aria-hidden="true" />
+          <button onClick={() => setOpen(true)} className="card spot shine group relative block w-full p-3 text-left" aria-label="View certificate full size">
+            <Image src={e.image} alt={`${e.programme} certificate from ${e.school}`} width={1833} height={1055} sizes="(min-width: 1024px) 600px, 92vw" quality={75} className="depth-2 h-auto w-full rounded-xl" />
+            <span className="depth-3 chip absolute bottom-6 right-6 bg-bg/85 font-mono text-[11px] backdrop-blur transition group-hover:border-accent"><Expand width={13} height={13} /> View certificate</span>
+          </button>
+        </div>
       </div>
 
       {open && (

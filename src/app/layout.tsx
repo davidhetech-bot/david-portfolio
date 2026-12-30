@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import StarField from "@/components/StarField";
 import Effects from "@/components/Effects";
+import FloatingShapes from "@/components/FloatingShapes";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <StarField />
+        <FloatingShapes />
         <Effects />
         <Navbar />
         <div className="relative z-10">

@@ -19,6 +19,7 @@ function Preview({ p }: { p: Project }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Open ${p.title} live site`}
+      data-tilt
       className="group block overflow-hidden rounded-2xl border border-line/20 bg-bg/80 shadow-[0_30px_80px_-30px_rgb(var(--accent)/0.5)] transition-transform duration-300 hover:-translate-y-1"
     >
       <div className="flex items-center gap-3 border-b border-line/15 bg-surface px-4 py-2.5">

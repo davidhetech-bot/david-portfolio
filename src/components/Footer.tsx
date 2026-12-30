@@ -1,6 +1,7 @@
 "use client";
 import { footerLine, nav, profile } from "@/lib/data";
 import DottedName from "./DottedName";
+import Depth3D from "./Depth3D";
 import { ArrowUp } from "./Icons";
 
 export default function Footer() {
@@ -35,9 +36,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14">
+        <Depth3D className="mt-14" max={3}>
           <DottedName text={(profile.fullName.split(" ")[0] + " " + profile.fullName.split(" ").slice(-1)[0]).toUpperCase()} />
-        </div>
+        </Depth3D>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
           <span>© {new Date().getFullYear()} {profile.fullName}. Designed &amp; coded with curiosity.</span>

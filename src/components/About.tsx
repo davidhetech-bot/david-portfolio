@@ -28,8 +28,8 @@ export default function About() {
         <div className="grid gap-5 sm:grid-cols-3 lg:grid-cols-1">
           {stats.map((s, i) => (
             <div key={s.label} className="card spot reveal p-6" style={{ transitionDelay: `${i * 90}ms` }}>
-              <div className="grad-text font-display text-4xl font-bold">{s.value}</div>
-              <div className="mt-1 text-sm text-muted">{s.label}</div>
+              <div className="depth-2 grad-text font-display text-4xl font-bold">{s.value}</div>
+              <div className="depth-1 mt-1 text-sm text-muted">{s.label}</div>
             </div>
           ))}
         </div>
@@ -40,8 +40,8 @@ export default function About() {
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {workflow.map((w, i) => (
             <li key={w.step} className="card spot relative p-6" style={{ transitionDelay: `${i * 80}ms` }}>
-              <span className="font-mono text-xs text-accent2">{w.step}</span>
-              <h3 className="mt-3 font-display text-xl font-semibold">{w.title}</h3>
+              <span className="depth-2 inline-block font-mono text-xs text-accent2">{w.step}</span>
+              <h3 className="depth-1 mt-3 font-display text-xl font-semibold">{w.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{w.text}</p>
             </li>
           ))}
