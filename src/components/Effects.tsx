@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-/** Scroll progress bar + cursor spotlight on any element with class "spot" + scroll-reveal observer */
+/** Scroll progress bar + cursor spotlight + 3D tilt on ".card.spot" + scroll-reveal observer */
 export default function Effects() {
   const [progress, setProgress] = useState(0);
 
@@ -10,12 +10,29 @@ export default function Effects() {
       const h = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(h > 0 ? window.scrollY / h : 0);
     };
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let active: HTMLElement | null = null;
+    const rest = (el: HTMLElement | null) => {
+      if (!el) return;
+      el.style.setProperty("--rx", "0deg");
+      el.style.setProperty("--ry", "0deg");
+      el.style.setProperty("--sc", "1");
+    };
     const onMove = (e: PointerEvent) => {
       const el = (e.target as HTMLElement | null)?.closest?.(".spot") as HTMLElement | null;
+      if (el !== active) { rest(active); active = null; }
       if (!el) return;
       const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      el.style.setProperty("--mx", `${x}px`);
+      el.style.setProperty("--my", `${y}px`);
+      // 3D tilt: mouse only, cards only, never with reduced motion
+      if (calm || e.pointerType !== "mouse" || !el.classList.contains("card")) return;
+      if (active !== el) { active = el; el.classList.add("tilt3d"); }
+      const px = x / r.width - 0.5, py = y / r.height - 0.5;
+      el.style.setProperty("--ry", `${(px * 9).toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${(-py * 9).toFixed(2)}deg`);
+      el.style.setProperty("--sc", "1.015");
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

@@ -1,6 +1,7 @@
 import { skillGroups, tickerWords } from "@/lib/data";
 import SectionHead from "./SectionHead";
 import SkillIcon from "./SkillIcon";
+import TechOrbit from "./TechOrbit";
 
 function Row({ words, rev, slow }: { words: string[]; rev?: boolean; slow?: boolean }) {
   const loop = [...words, ...words, ...words, ...words];
@@ -28,6 +29,11 @@ export default function Skills() {
       <div className="reveal mb-14 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
         <Row words={tickerWords.slice(0, half)} />
         <Row words={tickerWords.slice(half)} rev slow />
+      </div>
+
+      <div className="reveal mx-auto mb-14 max-w-6xl px-5 sm:px-8">
+        <TechOrbit />
+        <p className="-mt-2 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Hover to pause</p>
       </div>
 
       <div className="mx-auto grid max-w-6xl gap-5 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">

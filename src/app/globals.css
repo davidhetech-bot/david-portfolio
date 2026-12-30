@@ -134,8 +134,52 @@ body::before {
   animation: shimmer 2.2s linear infinite;
 }
 
+/* ---------- 3D: card tilt ---------- */
+.card.spot.tilt3d {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.45s ease-out, box-shadow 0.3s !important;
+  transition-delay: 0s !important;
+  will-change: transform;
+}
+.card.spot.tilt3d:hover {
+  transition: transform 0.12s ease-out, opacity 0.45s ease-out, box-shadow 0.3s !important;
+  box-shadow: 0 28px 60px -28px rgb(var(--accent) / 0.55);
+}
+
+/* ---------- 3D: tech orbit ---------- */
+.orbit-scene { position: relative; display: grid; place-items: center; height: 280px; perspective: 1100px; }
+.orbit-scene::before {
+  content: ""; position: absolute; left: 50%; bottom: 14px; width: min(420px, 86%); height: 70px; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(var(--accent) / 0.35), transparent); filter: blur(8px);
+}
+.orbit { --r: 128px; --size: 60px; position: relative; width: var(--size); height: var(--size); transform-style: preserve-3d; transform: rotateX(-12deg); }
+.orbit-ring { position: absolute; inset: 0; transform-style: preserve-3d; animation: orbitSpin 28s linear infinite; }
+.orbit-tile {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 18px;
+  background: rgb(var(--surface) / 0.94); border: 1px solid rgb(var(--line) / calc(var(--line-a) * 2));
+  box-shadow: 0 14px 32px -14px rgb(var(--accent) / 0.6);
+  transform: rotateY(var(--a)) translateZ(var(--r)) rotateY(calc(var(--a) * -1)) rotateX(12deg);
+  animation: orbitFace 28s linear infinite;
+}
+.orbit-core {
+  position: absolute; inset: 14%; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  font-weight: 700; font-size: 1.05rem;
+  background: radial-gradient(circle at 32% 28%, rgb(var(--accent2)), rgb(var(--accent)) 70%);
+  box-shadow: 0 0 60px 14px rgb(var(--accent) / 0.45);
+}
+.orbit-scene:hover .orbit-ring, .orbit-scene:hover .orbit-tile { animation-play-state: paused; }
+@keyframes orbitSpin { to { transform: rotateY(360deg); } }
+@keyframes orbitFace { to { transform: rotateY(var(--a)) translateZ(var(--r)) rotateY(calc(var(--a) * -1 - 360deg)) rotateX(12deg); } }
+@media (min-width: 640px) {
+  .orbit-scene { height: 360px; }
+  .orbit { --r: 215px; --size: 84px; }
+  .orbit-tile { border-radius: 22px; }
+  .orbit-core { font-size: 1.4rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .orbit-ring, .orbit-tile { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee-track, .pulse-dot, .shimmer, .swap-in { animation: none; }
 }
